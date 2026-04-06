@@ -1,6 +1,7 @@
 package com.example.spotihack.Composables.Windows
 
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -18,16 +19,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.spotihack.ViewModels.CreateNewPlayListViewModel
 
 
 @Composable
 fun CreateANewPlaylist(
     closeWindow : () -> Unit,
-
+    onClicked:() -> Unit,
+    createNewPlayListViewModel: CreateNewPlayListViewModel,
 ){
-    val buttonGradient = listOf(Color(0xFF7B2FF7),Color(0xFFB517D8),Color(0xFFFFFFFF))
+
+    val context = LocalContext.current
+val viewmodel = createNewPlayListViewModel
 
     AlertDialog(
         backgroundColor = Color(color = 0xFFF2EEF5) ,
@@ -47,8 +53,10 @@ fun CreateANewPlaylist(
                 label = { Text("PlayList name.", color = Color(0xFF6A1B9A)) },
                 maxLines = 1,
                 placeholder = { Text("Enter playlist name", color = Color(0xFF9E9E9E)) },
-                value = "",
-                onValueChange = {},
+                value = viewmodel.newPlayListValue.value,
+                onValueChange = {
+                    viewmodel.newPlayList(it)
+                },
             )
         },
         onDismissRequest = {
@@ -67,7 +75,13 @@ fun CreateANewPlaylist(
                         contentColor = Color(0xFFFFFFFF),
                         backgroundColor = Color(0xFFB517D8)
                     ),
-                    onClick = {closeWindow()}
+                    onClick = {
+                        if (viewmodel.newPlayListValue.value.isNotBlank()){
+                            onClicked()
+                        }else{
+                            Toast.makeText(context,"Введите имя!", Toast.LENGTH_LONG).show()
+                        }
+                    }
                 ) {
                         Text(text = "Add Playlist")
                     }

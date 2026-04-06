@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.Text
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -23,7 +24,7 @@ import androidx.compose.ui.graphics.Color
 import com.example.spotihack.Composables.PlayListItem
 import com.example.spotihack.Data.PlayList
 
-import com.example.spotihack.PlayListViewModel
+import com.example.spotihack.ViewModels.PlayListViewModel
 
 
 @Composable
@@ -34,6 +35,8 @@ fun MyPlaylists(
 ){
 
     val viewState = viewModel.playListState.value
+
+
 
     val gradient = listOf(Color(0xFFF6F3FF),
         Color(0xFFEDE7F6),

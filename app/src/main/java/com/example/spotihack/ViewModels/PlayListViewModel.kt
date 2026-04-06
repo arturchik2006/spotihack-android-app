@@ -1,17 +1,13 @@
-package com.example.spotihack
+package com.example.spotihack.ViewModels
 
-
-
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.spotihack.Composables.PlayListItem
-import com.example.spotihack.Data.ApiService
 import com.example.spotihack.Data.PlayList
 import com.example.spotihack.Data.playListService
 import kotlinx.coroutines.launch
 import java.lang.Exception
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
 
 class PlayListViewModel: ViewModel() {
 
@@ -22,7 +18,7 @@ class PlayListViewModel: ViewModel() {
 
     val playListState: State<PlayListState> = _playListState
 
-     private fun fetchPlayLists(){
+      fun fetchPlayLists(){
         viewModelScope.launch {
             try {
                 val response = playListService.getPlayLists()

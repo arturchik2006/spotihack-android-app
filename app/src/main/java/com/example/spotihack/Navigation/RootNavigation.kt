@@ -4,9 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.spotihack.GetPlaylistByIdViewModel
+import com.example.spotihack.ViewModels.GetPlaylistByIdViewModel
 import com.example.spotihack.MainViewModel
-import com.example.spotihack.PlayListViewModel
+import com.example.spotihack.ViewModels.AddTrackInPlayListViewModel
+import com.example.spotihack.ViewModels.CreateNewPlayListViewModel
+import com.example.spotihack.ViewModels.PlayListViewModel
 import com.example.spotihack.Views.MainView
 import com.example.spotihack.Views.RegistrationView
 import com.example.spotihack.Views.TrackView
@@ -16,6 +18,8 @@ fun RootNavigation(
     viewModel: MainViewModel,
     playListViewModel: PlayListViewModel,
 getPlaylistByIdViewModel: GetPlaylistByIdViewModel,
+    addTrackInPlayListViewModel: AddTrackInPlayListViewModel,
+    createNewPlayListViewModel: CreateNewPlayListViewModel
 
 ){
     val rootNavController = rememberNavController()
@@ -44,7 +48,7 @@ getPlaylistByIdViewModel: GetPlaylistByIdViewModel,
         }
 
         composable(Screen.HomeView.route) {
-            MainView(viewModel,playListViewModel,rootNavController) {
+            MainView(viewModel,playListViewModel,rootNavController, createNewPlayListViewModel =createNewPlayListViewModel ) {
                 rootNavController.navigate(route = Screen.RegistrationView.route) {
                     popUpTo(route = Screen.HomeView.route) {
                         inclusive = true
@@ -53,12 +57,13 @@ getPlaylistByIdViewModel: GetPlaylistByIdViewModel,
             }
         }
         composable(route = Screen.TrackView.route){
-            val playListId = rootNavController.previousBackStackEntry?.savedStateHandle?.get<String>("playListId") ?: "vanya"
+            val playListId = rootNavController.previousBackStackEntry?.savedStateHandle?.get<String>("playListId") ?: ""
             TrackView(
-
                 playListId,
                 rootNavController,
-                getPlaylistByIdViewModel
+                getPlaylistByIdViewModel,
+                playListViewModel,
+                addTrackInPlayListViewModel
             )
         }
 

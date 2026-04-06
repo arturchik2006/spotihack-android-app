@@ -22,7 +22,8 @@ fun AddPlaylistButton(
 ) {
     val gradient = listOf(Color(0xFFFF8A80),Color(0xFFFF5252))
     FloatingActionButton(
-        onClick = {onClicked()},
+        onClick = {
+            onClicked()},
         containerColor = Color.Transparent,
         elevation =  FloatingActionButtonDefaults.elevation(defaultElevation = 0.dp)
     ) {

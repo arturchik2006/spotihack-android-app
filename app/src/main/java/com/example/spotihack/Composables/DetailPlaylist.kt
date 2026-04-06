@@ -43,12 +43,14 @@ fun DetailPlaylist(
     ) {
 
 
-//        LazyColumn {
-//            items(morePlayList.tracks) { track ->
-//                Text(track.name)
-//                Text(track.status)
-//            }
-//        }
+        LazyColumn(
+            Modifier.height(300.dp)
+        ) {
+            items(morePlayList.tracks?: emptyList()) { track ->
+                Text(track.name?: "No name")
+                Text(track.status?: "No status")
+            }
+        }
 
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -68,7 +70,7 @@ fun DetailPlaylist(
                         contentDescription = "musicNote"
                     )
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text(text = morePlayList.id ?: "-", color = Color.White)
+                    Text(text = morePlayList.trackCount.toString(), color = Color.White)
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Icon(

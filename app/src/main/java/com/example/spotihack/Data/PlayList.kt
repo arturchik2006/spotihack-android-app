@@ -15,14 +15,14 @@ data class TTrack(
     val createdAt: String,
 ): Parcelable
 
-enum class ETrackStatus (
-    val UPLOADING :String = "uploading",
-    val PENDING:String = "pending",
-    val PROCESSING:String = "processing",
-    val READY:String = "ready",
-    val DOWNLOADING:String = "downloading",
-    val ERROR:String = "error",
-    )
+//enum class ETrackStatus (
+//    val UPLOADING :String = "uploading",
+//    val PENDING:String = "pending",
+//    val PROCESSING:String = "processing",
+//    val READY:String = "ready",
+//    val DOWNLOADING:String = "downloading",
+//    val ERROR:String = "error",
+//    )
 
 @Parcelize
 data class PlayList(

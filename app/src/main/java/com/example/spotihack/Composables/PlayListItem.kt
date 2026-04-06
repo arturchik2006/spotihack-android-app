@@ -36,7 +36,7 @@ fun PlayListItem(
     val gradient = listOf(Color(0xFF6A5AE0), Color(0xFF9F7AEA))
     Box(
         modifier = Modifier
-            .padding(20.dp)
+            .padding(15.dp)
             .size(150.dp)
             .clickable {moveToTrackScreen(playList.id)}
             .border(2.dp, color = Color(0x33FFFFFF))

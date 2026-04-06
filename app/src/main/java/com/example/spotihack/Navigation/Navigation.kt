@@ -10,7 +10,7 @@ import com.example.spotihack.DrawerScreens.AboutUsView
 import com.example.spotihack.DrawerScreens.AccountView
 import com.example.spotihack.DrawerScreens.MyPlaylists
 import com.example.spotihack.MainViewModel
-import com.example.spotihack.PlayListViewModel
+import com.example.spotihack.ViewModels.PlayListViewModel
 import com.example.spotihack.Views.TrackView
 
 @Composable

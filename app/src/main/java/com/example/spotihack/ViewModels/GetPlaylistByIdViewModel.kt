@@ -1,4 +1,4 @@
-package com.example.spotihack
+package com.example.spotihack.ViewModels
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -10,13 +10,16 @@ import kotlinx.coroutines.launch
 
 class GetPlaylistByIdViewModel: ViewModel() {
 
+
     init {
-        getPlaylistById("\"743c48f4-c7e6-46cb-b4ac-54173240381f\"")
+        getPlaylistById("")
     }
 
-    private val _getPlayListState = mutableStateOf(GetPlayListState(
-        playList = null,
-    ))
+    private val _getPlayListState = mutableStateOf(
+        GetPlayListState(
+            playList = null,
+        )
+    )
 
     val getPlayListState : State<GetPlayListState> = _getPlayListState
      fun getPlaylistById(id: String){
